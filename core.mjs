@@ -8,10 +8,14 @@ export function tokens(text) {
 export function search(query, entries, limit = 3) {
   const words = tokens(query);
   if (!words.length) return [];
+  const raw = String(query).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+  const rawWords = raw.split(' ').filter(w=>!stop.has(w) && w.length>1);
   const scored = entries.map(entry => {
     const title = tokens(entry.topic + ' ' + (entry.keywords || '')), body = tokens(entry.content);
     const hits = words.filter(w => title.includes(w) || body.includes(w));
-    const score = words.reduce((n, w) => n + (title.includes(w) ? 5 : body.includes(w) ? 1 : 0), 0) / Math.sqrt(Math.max(1, words.length));
+    const rawTitle=String(entry.topic).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+    const literalBoost=rawWords.reduce((n,w)=>n+(rawTitle.split(' ').includes(w)?2:0),0);
+    const score = (rawTitle===raw?80:0) + literalBoost + words.reduce((n, w) => n + (title.includes(w) ? 5 : body.includes(w) ? 1 : 0), 0) / Math.sqrt(Math.max(1, words.length));
     return { ...entry, score, coverage: hits.length / words.length };
   }).filter(e => e.score > 0 && e.coverage >= (words.length > 2 ? .34 : .5));
   return scored.sort((a,b) => b.score-a.score).slice(0,limit);

@@ -20,3 +20,6 @@ Known limitations: no OCR or generative model, keyword search can miss paraphras
 
 File readers: imported a self-authored selectable-text PDF with a PDF-page citation and a self-authored DOCX with extracted passages. Both generated local revision prompts successfully. Uploaded-note study-card navigation opened correctly. These checks do not certify extraction quality for every document.
 
+
+Production: GitHub Pages build and deploy succeeded for the standalone release. Opened the public HTTPS app under its repository path. Verified campus source results, a session-only PDF upload using the bundled worker, and a three-day study plan. Improved exact-question ranking so the matching campus FAQ appears first. No n8n endpoint is used by this edition.
+
