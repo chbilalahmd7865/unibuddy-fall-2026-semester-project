@@ -1,0 +1,119 @@
+{
+  "name": "IUB public-information snapshot",
+  "checked": "2026-12-23",
+  "notice": "Student project. Curated snapshot, not a live website connection. Verify changing information with IUB.",
+  "faqs": [
+    {
+      "topic": "about",
+      "question": "What is IUB?",
+      "answer": "IUB is The Islamia University of Bahawalpur, a public university in Bahawalpur, Pakistan. Its predecessor Jamia Abbasia dates to 1925; it became a university in 1975.",
+      "source": "https://www.iub.edu.pk/",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "contact",
+      "question": "How can I contact IUB?",
+      "answer": "General contact: +92-62-9250235; info@iub.edu.pk. Registrar Office: Abbasia Campus, University Chowk, Bahawalpur.",
+      "source": "https://www.iub.edu.pk/contact",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "admission help",
+      "question": "Who can help with admission queries?",
+      "answer": "IUB Helpline Center lists 03469255555, 03479255555 and 062-9255580; email iubhelpline@iub.edu.pk. Directorate of Academics: 062-9255075.",
+      "source": "https://www.iub.edu.pk/admission-queries",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "postgraduate",
+      "question": "How do I contact postgraduate admissions?",
+      "answer": "The admission queries page lists the Directorate of Advanced Studies and Research Board: 062-9255484 and pg.admission@iub.edu.pk.",
+      "source": "https://www.iub.edu.pk/admission-queries",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "apply",
+      "question": "How do I apply for admission?",
+      "answer": "Use IUB eportal. The published guide describes registration, choosing a program, completing the application, generating a challan, paying the prescribed processing fee, and checking application status. Follow the current portal instructions.",
+      "source": "https://www.iub.edu.pk/how-to-apply-admission",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "portal login payment merit",
+      "question": "Where are the student portal, applications, payments and merit lists?",
+      "answer": "The university website links to https://eportal.iub.edu.pk/ for its eportal and payments, and https://my.iub.edu.pk/ for My IUB. Open the official portal yourself; UniBuddy cannot access accounts or personal results.",
+      "source": "https://www.iub.edu.pk/",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "fees refund",
+      "question": "What is my program fee or refund policy?",
+      "answer": "IUB publishes fee schedules and a refund policy on its Fee Structure page. This snapshot does not include verified program amounts. Check the current document for your program and intake; ask the department if unclear.",
+      "source": "https://www.iub.edu.pk/fee-structure",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "deadline dates",
+      "question": "What is the admission deadline?",
+      "answer": "This snapshot does not establish a current deadline for your intake. Use the official Important Dates page and current admission advertisement; specify your program and intake when contacting admissions.",
+      "source": "https://www.iub.edu.pk/important-dates",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "program courses department",
+      "question": "Which undergraduate programs does IUB offer?",
+      "answer": "IUB maintains an official undergraduate program directory. Consult the linked directory for available programs and confirm the current intake advertisement. Tell me your subject and I can direct you to that directory.",
+      "source": "https://www.iub.edu.pk/academicprograms/undergraduate-programs",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "library books journals hours",
+      "question": "Where can I find library resources?",
+      "answer": "IUB Libraries support teaching and research with academic resources and digital services. The university links to https://library.iub.edu.pk/. Opening hours and live book availability were not verified in this snapshot; check with the library.",
+      "source": "https://www.iub.edu.pk/library",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "transport bus route schedule",
+      "question": "Does IUB provide transport?",
+      "answer": "IUB describes campus-to-campus transport, study and field trips, emergency services, and transport support for special students. Its transport page provides downloadable schedules. Check the latest schedule for stops, routes and times.",
+      "source": "https://www.iub.edu.pk/university-transport",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "hostel accommodation housing",
+      "question": "Does IUB have hostels?",
+      "answer": "IUB describes student hostel facilities across its campuses. Hostel administration includes Hall Councils, the Chief Warden and wardens. Current vacancies, charges and allocation rules are not in this snapshot; confirm with the relevant hostel office.",
+      "source": "https://www.iub.edu.pk/residential-and-hostel-facilities",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "scholarship financial assistance aid",
+      "question": "Can I get a scholarship or financial support?",
+      "answer": "IUB's Directorate of Financial Assistance supports students through need-based and achievement-related assistance. Its Student Support page describes scholarships and fee remissions. Availability, deadlines and eligibility must be checked for the current round.",
+      "source": "https://www.iub.edu.pk/student-support",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "society clubs activities",
+      "question": "Which student societies can I join?",
+      "answer": "IUB lists debating, literary, sports, science, fine arts, media, social welfare and entrepreneurship societies, among others. Ask the Directorate of Student Affairs or the society adviser about current membership.",
+      "source": "https://www.iub.edu.pk/clubs-and-societies",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "forms download documents",
+      "question": "Where can I download university forms?",
+      "answer": "Use the official Downloads page to look for university documents and forms. Confirm that the document applies to your purpose and current session.",
+      "source": "https://www.iub.edu.pk/downloads",
+      "checked": "2026-12-23"
+    },
+    {
+      "topic": "campus location",
+      "question": "Which campuses does IUB list?",
+      "answer": "The official website lists Abbasia, Baghdad-ul-Jadeed, Khawaja Fareed, Bahawalnagar and Rahim Yar Khan campuses. Confirm your department's campus before travelling.",
+      "source": "https://www.iub.edu.pk/contact",
+      "checked": "2026-12-23"
+    }
+  ]
+}
