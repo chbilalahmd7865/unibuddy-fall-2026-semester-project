@@ -1,4 +1,4 @@
-import {LIMITS, search, cleanText, splitText, validStoredNote, excerptQuestions, grade} from './core.mjs';
+import {LIMITS, search, cleanText, splitText, validStoredNote, excerptQuestions, grade} from './core.mjs?v=2.0.1';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const data = window.UNIBUDDY_DATA;
