@@ -1,66 +1,65 @@
 # UniBuddy — Fall 2026 Semester Project
 
-An IUB campus and study companion built with **n8n**. UniBuddy answers campus questions, explains supplied Math and Software Engineering references, runs short practice quizzes and suggests study plans.
+**[Open UniBuddy](https://chbilalahmd7865.github.io/unibuddy-fall-2026-semester-project/)**
 
-**[Open the live UniBuddy chat](https://bilalahmd.app.n8n.cloud/webhook/a5e46b52-1983-4c57-8c03-a24ef2186502/chat)**
+A free, standalone study companion for IUB students. This edition runs on **GitHub Pages**, entirely in the student's browser. No n8n, backend server, database service, account, API key or paid model is needed. It remains accessible when the project owner's laptop is off, as long as GitHub Pages is available. Internet is required to open the website.
 
-The live demo is hosted on n8n Cloud. Availability depends on the workspace subscription, workflow status and AI quota. GitHub stores the project files; it does not run the chatbot backend.
+## What's inside
 
-## Features
+- Premium midnight, champagne and ivory design, with a responsive phone layout.
+- **Ask UniBuddy:** searches saved notes and campus references and returns matching passages with sources.
+- **Study library:** 23 curated vector-space topics, Software Engineering testing/design references, and students' own imported notes.
+- **Practice quizzes:** six checked multiple-choice questions per course subject, in three- or six-question rounds, with deterministic scoring and answer review.
+- **Personal note uploads:** PDF, DOCX, TXT and Markdown files, or pasted text. Start studying immediately without contacting the project owner.
+- **Study cards:** recall a topic, then reveal the source text.
+- **Study planner:** a suggested schedule based on the selected material, available days and daily time.
 
-- **Ask My Notes:** vector spaces and Software Engineering testing/design topics.
-- **Subject quizzes:** six saved MCQs per subject, presented three at a time with feedback and a score.
-- **Campus guide:** 16 saved IUB FAQs with official source links.
-- **Study planning:** suggested schedules based on available time.
-- **Premium theme:** midnight navy, champagne gold and ivory; responsive welcome cards and a refined chat composer.
+## Upload and study your own notes
 
-## Import and run
+1. Select **Add your notes**.
+2. Choose a file or paste your text. Files must be at most 10 MB; PDFs at most 100 pages. Extracted text is limited to 250,000 characters per note and 20 notes per browser.
+3. Choose whether to save the extracted text in this browser for next time.
+4. Read your imported passages in **Study library**, use **Study cards**, or select your file in **Ask UniBuddy** to search it.
+5. Choose your uploaded file in **Practice quiz** for fill-in-the-blank revision exercises.
 
-1. Download `UniBuddy-IUB.n8n.json` from this repository.
-2. Open your n8n workspace and import the workflow JSON from a file.
-3. Configure the **Gemini Chat Model** with your own supported credential or gateway connection. No API key is included.
-4. Open the editor chat and try `math notes`, `math quiz`, `software quiz` or `campus`.
-5. Test your copy, then publish/activate it according to your n8n version. Use the production chat URL shown by **Welcome to UniBuddy**. A new installation has its own chat URL.
+Files are processed locally, not sent to a server. When saving is enabled, extracted text is stored in IndexedDB on that browser profile. Notes do not sync between phones or laptops. Remove a collection in the library to delete its saved copy. Clearing this site's browser data also removes saved notes. If storage is unavailable or full, the app uses session-only notes and says so.
 
-The export is inactive by default. It was built and checked with n8n 3.7.5; other versions or model providers may need adjustments.
+## Understand this free edition
 
-## Backend workflow
+This is **source search and revision software, not a generative AI tutor**. It does not solve unseen mathematical problems or infer answers absent from the notes. Search results are excerpts, not guaranteed answers to every phrasing. Upload quizzes remove words from the source text and check exact words, ignoring case and punctuation; they are not verified exam questions.
 
-```mermaid
-flowchart LR
-    Chat[Welcome to UniBuddy: Chat Trigger] --> Agent[UniBuddy Assistant]
-    Model[Gemini Chat Model] -. language model .-> Agent
-    Memory[Conversation Memory] -. session history .-> Agent
-    Knowledge[IUB Knowledge: campus, math, software] -. reference tool .-> Agent
-```
+PDFs need selectable text. Scanned pages, photos and handwritten equations are not OCR-processed. Paste their extracted text instead. Word formatting and equations can lose information. Only upload material you have permission to use.
 
-The assistant retrieves bundled references through the knowledge tool. It retrieves the active question bank on every quiz turn. Conversation memory helps track the subject, question position and score. Scoring is model based and can make mistakes.
+Campus information is a snapshot checked on **23 December 2026**. Confirm current fees, deadlines, schedules and eligibility on IUB's official website. This is an independent student project, not an official university service.
 
 ## Project files
 
 | File | Purpose |
 | --- | --- |
-| `UniBuddy-IUB.n8n.json` | Importable workflow, including prompts, reference tool and theme |
-| `premium-theme.css` | Midnight & Champagne chat styling |
-| `Study-tool.js` | Readable study-reference tool code |
-| `Study-prompts.txt` | Assistant instructions |
-| `Study-knowledge.json` | Editable reference copy of study topics and quiz banks |
-| `IUB-knowledge.json` | Editable reference copy of campus FAQs |
-| `CLASS-PRESENTATION.md` | Short demo script and backend explanation |
-| `STUDY-GUIDE.md` | Supported topics, examples and sources |
-| `VALIDATION.md` | Observed checks and limitations |
+| `index.html` | Accessible app layout and upload/privacy dialogs |
+| `styles.css` | Responsive premium theme |
+| `app.mjs` | Views, source search, quizzes, planner and local note storage |
+| `core.mjs` | Pure search, text splitting and word-recall/scoring utilities |
+| `data.js` | Bundled course notes, FAQ snapshot and checked quiz banks |
+| `pdf.mjs`, `pdf.worker.mjs` | Local PDF.js text reader |
+| `mammoth.browser.min.js` | Local Word text reader |
+| `CLASS-PRESENTATION.md` | Presentation script and architecture explanation |
+| `VALIDATION.md` | Checks and known limits |
 
-Editing a reference copy does not automatically update an imported or published workflow. Update the corresponding tool content in n8n as well.
+The earlier `UniBuddy-IUB.n8n.json`, reference JSON files and n8n guides remain in the repository as the **legacy implementation**. The GitHub Pages site does not load or depend on them.
 
-## Sources and scope
+## Run and publish
 
-Campus information comes from [IUB's official website](https://www.iub.edu.pk/) and linked official pages. It is a saved snapshot, not live scraping. Confirm current fees, deadlines and other changing details with IUB.
+GitHub Pages publishing source: **main branch → /(root)**. The repository's root `index.html` is the entry point. All runtime paths are relative, so the app works under the project URL. There is no build step on GitHub.
 
-Math coverage is a curated reference set from the supplied `Vector Space Lecture 6.pdf` and `Lecture 7 Problems related to vector space.pdf`. Original PDFs are not included in this repository. Not every exercise or syllabus topic is covered.
+For local development, serve this directory using any static HTTP server rather than opening the HTML as a `file://` document. For example, with Python installed, run `python -m http.server 8000` in the site directory and open `http://localhost:8000`.
 
-Software Engineering references:
+## Sources and third-party libraries
 
-- [Software Testing Basics — GeeksforGeeks](https://www.geeksforgeeks.org/software-testing/software-testing-basics/)
-- [Software Design Process — GeeksforGeeks](https://www.geeksforgeeks.org/software-engineering/software-engineering-software-design-process/)
+- Campus: [IUB official website](https://www.iub.edu.pk/) and official links attached to each FAQ.
+- Math: curated content from the user-supplied `Vector Space Lecture 6.pdf` and `Lecture 7 Problems related to vector space.pdf`, cited by PDF viewer page. Original PDFs are not included in this repository; not every exercise is transcribed.
+- Software: [Software Testing Basics](https://www.geeksforgeeks.org/software-testing/software-testing-basics/) and [Software Design Process](https://www.geeksforgeeks.org/software-engineering/software-engineering-software-design-process/) on GeeksforGeeks.
+- PDF.js **6.5.438**, Apache 2.0: see `PDFJS-LICENSE.txt`.
+- Mammoth **1.13.1**, BSD 2-Clause: see `MAMMOTH-LICENSE.txt`.
 
-This is a student class prototype, not an official university service. It contains no private student records or API keys. AI answers and quiz scoring require human review. Third-party source materials retain their respective rights.
+Readers are bundled locally; no external CDN or font service is required at runtime. There are no analytics or model requests. Third-party reference materials retain their respective rights.

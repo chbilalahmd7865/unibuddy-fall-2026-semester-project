@@ -1,18 +1,22 @@
-# Validation and limitations
+# Standalone edition validation
 
-The project was built and checked in n8n Cloud 3.7.5 with Gemini 2.5 Flash. These are observed checks, not guarantees of future responses.
+This replaces the n8n edition as the main website. The runtime consists only of static files and browser-local processing.
 
-- Campus contact queries retrieved the knowledge tool and returned official contact information and source links.
-- A request for current fees/deadlines was directed to official pages instead of receiving an invented amount or date.
-- A Math question about polynomials of exactly degree 2 received the correct vector-space counterexample.
-- A complete Math quiz correctly marked B, B, C as two correct answers out of three.
-- A complete Software Engineering quiz correctly marked B, A, C as three correct answers out of three.
-- Production chat accepted consecutive messages without manually executing the editor workflow.
-- The Midnight & Champagne theme was inspected on desktop and at 390 × 844 mobile size, without horizontal overflow or overlapping welcome cards.
-- After the redesign, production chat still returned the saved first Software Engineering quiz question.
+Observed checks before publication:
 
-Quiz prompts retrieve the matching bank on every turn because tool results may not persist in conversation memory. This improves consistency but scoring remains model based. Concurrent sessions, ambiguous answers and the second question set were not separately verified.
+- Five Node tests passed for bundled quiz banks/citations, targeted search and no-match behavior, uploaded text/page citations, word-recall generation/scoring, empty input and saved-note validation.
+- JavaScript syntax checks passed.
+- Desktop premium dashboard inspected in Chrome.
+- Phone layout inspected at 390 × 844: no horizontal document overflow.
+- Software quiz B, B, C correctly produced **2/3**, with question 2 marked wrong and the correct explanation/source shown.
+- Imported a Biology TXT file using the real file chooser; it appeared immediately in the library with source passages and six revision prompts.
+- Reloaded the browser; the saved Biology note remained available from IndexedDB.
+- Searched the imported note for the cell membrane; the matching passage and filename citation appeared.
+- Started a quiz from that uploaded file and correctly marked a lowercase answer matching the missing word.
 
-The Math reference set contains 23 curated entries and six quiz questions. Software Engineering has a separate reference set and six quiz questions. These do not cover the whole syllabus. The live and portable versions contain slightly different paraphrases of the same supported material.
+Additional file-reader and production checks are recorded after deployment.
 
-The workflow export is inactive by default and includes no credentials. Gateway quota and credits do not transfer with it. The published demo depends on its n8n Cloud workspace and model quota remaining available.
+Known limitations: no OCR or generative model, keyword search can miss paraphrases, Word equations may be omitted, uploaded-note questions use exact-word recall, and saved notes do not sync across devices. Campus references are a dated snapshot. Internet is needed to open the website. Browser storage availability and GitHub Pages availability are outside the app's control.
+
+File readers: imported a self-authored selectable-text PDF with a PDF-page citation and a self-authored DOCX with extracted passages. Both generated local revision prompts successfully. Uploaded-note study-card navigation opened correctly. These checks do not certify extraction quality for every document.
+

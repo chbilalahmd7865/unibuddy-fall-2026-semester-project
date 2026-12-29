@@ -1,35 +1,34 @@
-# Class presentation — about 3 minutes
+# UniBuddy — presentation guide
 
-## Introduction
+Open the [standalone website](https://chbilalahmd7865.github.io/unibuddy-fall-2026-semester-project/).
 
-“UniBuddy is my Fall 2026 semester project. I built it using n8n to help IUB students find campus information, understand selected study notes and practise short subject quizzes.”
+## Introduce it
 
-## Live demo
+“UniBuddy is my Fall 2026 semester project: a browser-based campus and study companion. It runs on free GitHub Pages, so my laptop does not need to stay on. Students can use the built-in notes or add their own files directly.”
 
-1. Open the live chat from the README. Show the welcome cards and premium color scheme. Cards display commands to type; they are not clickable shortcuts.
-2. Type `Math notes: Explain a vector space in simple words.` Point out the explanation and source citation.
-3. Type `Software quiz`. Answer one question at a time. The first saved set's correct answers are **B, A, C**. Demonstrate the feedback and final score.
-4. Type `How do I apply for admission at IUB?` Show the official source links.
-5. Type `Study: vector spaces, 3 days, 1 hour per day.` Explain that the schedule is a suggestion.
+## Three-minute demonstration
 
-## Show the backend to your teacher
+1. Show the premium dashboard and clickable feature cards.
+2. Open **Ask UniBuddy**. Ask `What is a vector space?` Point to the source passages and PDF-page references. Explain that this edition searches provided content; it is not a generative AI model.
+3. Open **Practice quiz → Software Engineering → Start my quiz**. The first three correct answers are **B, A, C**. Show the immediate explanation, deterministic score and result review.
+4. Open **Add your notes** and import your own short text document or a text-based PDF. Explain that it is read locally, not sent to the project owner.
+5. Open the new collection's study cards, then start its missing-word revision quiz. This demonstrates how a student can add material without waiting for an administrator.
+6. Open the campus guide and ask `How do I apply for admission?` Show official links and the snapshot notice.
 
-Open your n8n editor and show the complete workflow canvas:
+## Show how it works
 
-- **Welcome to UniBuddy:** receives students' messages and provides the hosted chat interface.
-- **UniBuddy Assistant:** follows the project instructions and decides when to retrieve references.
-- **Gemini Chat Model:** generates the reply using your configured AI connection.
-- **Conversation Memory:** retains recent messages for the current session.
-- **IUB Knowledge:** supplies the campus, Math and Software Engineering reference sets and saved quiz banks.
+Open the repository and explain these files:
 
-Send a demonstration message, then open its execution in n8n to show the input, tool call and final output. Use your own demo conversation when presenting execution data. Never display credentials.
+- **index.html / styles.css:** interface and responsive premium styling.
+- **data.js:** the saved Math, Software Engineering and campus references.
+- **core.mjs:** keyword search, passage splitting, revision prompts and exact-answer scoring.
+- **app.mjs:** view changes, quiz state, file readers and IndexedDB storage.
+- **pdf.mjs / mammoth.browser.min.js:** open-source readers used to extract text locally.
 
-Explain: “The workflow JSON is my portable project source. GitHub stores the files, while n8n runs the backend.”
+Architecture: **GitHub Pages serves files → student's browser runs UniBuddy → local library stays on that browser**. No n8n execution is involved. The old n8n workflow remains in the repository for comparison.
 
-## Before class
+## Be clear about limits
 
-Check the live link, internet connection, n8n workspace availability and AI quota. Bring the workflow JSON on USB and a short recording as backup. An imported copy needs its own AI connection and publication.
+The free version returns matching source text; it does not understand every question like an AI tutor. Campus information is not live. Scanned/handwritten files need text extraction first. Uploaded-note quizzes are word-recall exercises. Browser notes do not sync across devices and disappear if the user clears site data.
 
-## Limitations
-
-“Campus data is a saved snapshot. Only selected study topics are loaded. This prototype has no access to private student records, and AI answers and scoring can make mistakes.”
+Before class, open the link on your phone, test a file with selectable text and keep a short screen recording as backup.
