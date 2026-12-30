@@ -16,7 +16,9 @@ Observed checks before publication:
 
 Additional file-reader and production checks are recorded after deployment.
 
-Known limitations: no OCR or generative model, keyword search can miss paraphrases, Word equations may be omitted, uploaded-note questions use exact-word recall, and saved notes do not sync across devices. Campus references are a dated snapshot. Internet is needed to open the website. Browser storage availability and GitHub Pages availability are outside the app's control.
+Known limitations: keyword search can miss paraphrases, Word equations may be omitted, uploaded-note questions use exact-word recall, and saved notes stay in the current browser. Campus references are a dated snapshot. Internet is needed to open the website and load the scan reader for the first time.
+
+Scan update: Chrome extracted readable text from a verified image-only PDF and showed the PDF page number. After editing and saving the transcript, a reload kept the collection and its original scan link. The handwriting reader recovered some words from a real Math lecture image, while parts of the handwriting and formulas required correction. Regular selectable PDF and DOCX imports continued to work.
 
 File readers: imported a self-authored selectable-text PDF with a PDF-page citation and a self-authored DOCX with extracted passages. Both generated local revision prompts successfully. Uploaded-note study-card navigation opened correctly. These checks do not certify extraction quality for every document.
 

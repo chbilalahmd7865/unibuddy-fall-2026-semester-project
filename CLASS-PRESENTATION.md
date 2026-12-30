@@ -11,7 +11,7 @@ Open the [standalone website](https://chbilalahmd7865.github.io/unibuddy-fall-20
 1. Show the premium dashboard and clickable feature cards.
 2. Open **Ask UniBuddy**. Ask `What is a vector space?` Point to the source passages and PDF-page references. Explain that this edition searches provided content; it is not a generative AI model.
 3. Open **Practice quiz → Software Engineering → Start my quiz**. The first three correct answers are **B, A, C**. Show the immediate explanation, deterministic score and result review.
-4. Open **Add your notes** and import your own short text document or a text-based PDF. Explain that it is read locally, not sent to the project owner.
+4. Open **Add your notes** and import a short PDF or photo. Select **Handwritten English** for handwritten pages. Compare the recognized text with the original scan and correct any errors before saving. Explain that the browser processes the file on the student's device.
 5. Open the new collection's study cards, then start its missing-word revision quiz. This demonstrates how a student can add material without waiting for an administrator.
 6. Open the campus guide and ask `How do I apply for admission?` Show official links and the snapshot notice.
 
@@ -29,6 +29,6 @@ Architecture: **GitHub Pages serves files → student's browser runs UniBuddy �
 
 ## Be clear about limits
 
-The free version returns matching source text; it does not understand every question like an AI tutor. Campus information is not live. Scanned/handwritten files need text extraction first. Uploaded-note quizzes are word-recall exercises. Browser notes do not sync across devices and disappear if the user clears site data.
+The free version searches matching source text. Campus information comes from a saved snapshot. Review scan transcripts, especially handwritten equations, before using them in word-recall exercises. Saved notes are available in the same browser until the user removes them or clears the site's data.
 
 Before class, open the link on your phone, test a file with selectable text and keep a short screen recording as backup.

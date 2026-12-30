@@ -10,25 +10,25 @@ A free, standalone study companion for IUB students. This edition runs on **GitH
 - **Ask UniBuddy:** searches saved notes and campus references and returns matching passages with sources.
 - **Study library:** 23 curated vector-space topics, Software Engineering testing/design references, and students' own imported notes.
 - **Practice quizzes:** six checked multiple-choice questions per course subject, in three- or six-question rounds, with deterministic scoring and answer review.
-- **Personal note uploads:** PDF, DOCX, TXT and Markdown files, or pasted text. Start studying immediately without contacting the project owner.
+- **Personal notes:** upload a PDF, photograph, DOCX, TXT or Markdown file, or paste text. Scan recognition runs in the browser.
 - **Study cards:** recall a topic, then reveal the source text.
 - **Study planner:** a suggested schedule based on the selected material, available days and daily time.
 
 ## Upload and study your own notes
 
 1. Select **Add your notes**.
-2. Choose a file or paste your text. Files must be at most 10 MB; PDFs at most 100 pages. Extracted text is limited to 250,000 characters per note and 20 notes per browser.
-3. Choose whether to save the extracted text in this browser for next time.
+2. Choose a file or paste your text. For handwritten notes, choose **Handwritten English** before browsing for your file. The first scan can take longer while the browser downloads the reader. Files can be up to 10 MB, with up to 100 pages per PDF.
+3. Review and correct the recognized text against **Open original scan**. Add the reviewed text, or keep the original alone if you prefer to read the image. Choose whether to save the note in this browser for next time. Each note can contain up to 250,000 characters, and each browser can hold up to 20 notes.
 4. Read your imported passages in **Study library**, use **Study cards**, or select your file in **Ask UniBuddy** to search it.
 5. Choose your uploaded file in **Practice quiz** for fill-in-the-blank revision exercises.
 
-Files are processed locally, not sent to a server. When saving is enabled, extracted text is stored in IndexedDB on that browser profile. Notes do not sync between phones or laptops. Remove a collection in the library to delete its saved copy. Clearing this site's browser data also removes saved notes. If storage is unavailable or full, the app uses session-only notes and says so.
+Your browser processes the files on your device. When saving is enabled, IndexedDB stores the extracted text and original scan on that browser profile. Use the same browser to reopen a saved note. Remove a collection in the library or clear the site's browser data to delete its saved copy. If storage is unavailable or full, the app keeps the note for the current session.
 
 ## Understand this free edition
 
 This is **source search and revision software, not a generative AI tutor**. It does not solve unseen mathematical problems or infer answers absent from the notes. Search results are excerpts, not guaranteed answers to every phrasing. Upload quizzes remove words from the source text and check exact words, ignoring case and punctuation; they are not verified exam questions.
 
-PDFs need selectable text. Scanned pages, photos and handwritten equations are not OCR-processed. Paste their extracted text instead. Word formatting and equations can lose information. Only upload material you have permission to use.
+Printed scan recognition supports English. Handwriting mode runs a separate English recognition model and scans every PDF page, including pages with low quality embedded text. If a printed scan already contains a poor text layer, turn on **Scan every PDF page**. Review numbers, operators, subscripts and other mathematical notation before studying the transcript. For difficult pages, use the original scan or type a correction. Word equations may also need manual correction.
 
 Campus information is a snapshot checked on **23 December 2026**. Confirm current fees, deadlines, schedules and eligibility on IUB's official website. This is an independent student project, not an official university service.
 
@@ -42,6 +42,7 @@ Campus information is a snapshot checked on **23 December 2026**. Confirm curren
 | `core.mjs` | Pure search, text splitting and word-recall/scoring utilities |
 | `data.js` | Bundled course notes, FAQ snapshot and checked quiz banks |
 | `pdf.mjs`, `pdf.worker.mjs` | Local PDF.js text reader |
+| `scan-notes.mjs`, `ocr-reader.mjs`, `paddle-reader.mjs` | Local scan and handwriting recognition |
 | `mammoth.browser.min.js` | Local Word text reader |
 | `CLASS-PRESENTATION.md` | Presentation script and architecture explanation |
 | `VALIDATION.md` | Checks and known limits |
@@ -61,5 +62,6 @@ For local development, serve this directory using any static HTTP server rather 
 - Software: [Software Testing Basics](https://www.geeksforgeeks.org/software-testing/software-testing-basics/) and [Software Design Process](https://www.geeksforgeeks.org/software-engineering/software-engineering-software-design-process/) on GeeksforGeeks.
 - PDF.js **6.5.438**, Apache 2.0: see `PDFJS-LICENSE.txt`.
 - Mammoth **1.13.1**, BSD 2-Clause: see `MAMMOTH-LICENSE.txt`.
+- Tesseract.js **7.0.0** and PaddleOCR.js **0.4.2**: see `OCR-NOTICES.txt` and `PADDLEOCR-NOTICES.txt` for versions, model sources and licenses.
 
 Readers are bundled locally; no external CDN or font service is required at runtime. There are no analytics or model requests. Third-party reference materials retain their respective rights.

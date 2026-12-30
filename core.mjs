@@ -44,7 +44,15 @@ export function splitText(text, source, page = null) {
   }));
 }
 export function validStoredNote(note) {
-  return note && typeof note.id === 'string' && typeof note.name === 'string' && Array.isArray(note.entries) && note.entries.length > 0 && note.entries.length <= 5000 && note.entries.every(e => typeof e.content === 'string' && typeof e.topic === 'string' && typeof e.source === 'string') && note.entries.reduce((n,e)=>n+e.content.length,0)<=LIMITS.chars;
+  return note && typeof note.id === 'string' && typeof note.name === 'string' &&
+    Array.isArray(note.entries) && note.entries.length <= 5000 &&
+    (note.entries.length > 0 || isLocalScan(note.original)) &&
+    note.entries.every(e => typeof e.content === 'string' && typeof e.topic === 'string' && typeof e.source === 'string') &&
+    note.entries.reduce((n,e)=>n+e.content.length,0)<=LIMITS.chars;
+}
+export function isLocalScan(blob) {
+  return blob instanceof Blob && blob.size > 0 && blob.size <= LIMITS.bytes &&
+    ['application/pdf','image/jpeg','image/png','image/webp'].includes(blob.type);
 }
 export function excerptQuestions(entries, count = 6) {
   const sentences = entries.flatMap(e => {

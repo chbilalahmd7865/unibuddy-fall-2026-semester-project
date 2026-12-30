@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#11131d">
   <meta name="description" content="Your calm corner for campus answers, course notes and practice. A free, browser-based IUB student project.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>UniBuddy — A better semester</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2.1.0">
   <script src="./data.js" defer></script>
-  <script type="module" src="./app.mjs?v=2.0.1"></script>
+  <script type="module" src="./app.mjs?v=2.1.0"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +28,7 @@
         <div class="hero"><div class="hero-copy"><span class="eyebrow">A LITTLE CLARITY. A LOT OF POSSIBILITY.</span><h1>Your next chapter,<br><em>a little clearer.</em></h1><p>Less searching. More understanding. Bring your notes, find your focus, and make this semester yours.</p><div class="hero-actions"><button class="button" data-go="chat">Let's study <span aria-hidden="true">↗</span></button><button class="button button-ghost upload-open">Upload my notes</button></div><div class="hero-foot"><span class="status-dot"></span> Free to use · No sign-in needed</div></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="orbit-dot"></span><div class="art-center">U<span>ONE QUESTION.<br>NEW POSSIBILITIES.</span></div><div class="floating-tag tag-top">Learn at your own pace</div><div class="floating-tag tag-bottom">A better semester starts here ↗</div><span class="star star-one">✦</span><span class="star star-two">✧</span></div></div>
         <div class="section-heading"><div><span class="eyebrow">MAKE ROOM FOR PROGRESS</span><h2>What are we working on?</h2></div><span class="muted small">Choose a place to begin</span></div>
         <div class="feature-grid"><button class="feature-card" data-go="chat"><span class="feature-top"><span class="feature-icon">✧</span><span>01 / ASK</span><b>↗</b></span><h3>A clearer answer.</h3><p>Find relevant passages from course notes, with sources you can check.</p><span class="card-link">Ask UniBuddy <span>→</span></span></button><button class="feature-card" data-go="quiz"><span class="feature-top"><span class="feature-icon">◇</span><span>02 / PRACTISE</span><b>↗</b></span><h3>A little challenge.</h3><p>Turn what you've read into what you remember. One question at a time.</p><span class="card-link">Take a quiz <span>→</span></span></button><button class="feature-card" id="campus-card"><span class="feature-top"><span class="feature-icon">⌂</span><span>03 / EXPLORE</span><b>↗</b></span><h3>Find your way.</h3><p>Admissions, library, transport and the campus essentials—all in one place.</p><span class="card-link">Campus guide <span>→</span></span></button></div>
-        <div class="upload-banner"><div class="upload-symbol" aria-hidden="true">▤<span>＋</span></div><div><span class="eyebrow">YOUR NOTES. YOUR SPACE.</span><h3>Bring your own chapter.</h3><p>Drop in a PDF, Word document or text file. Search it, review it and practise immediately.</p></div><button class="button button-ghost upload-open">Add your notes <span>＋</span></button></div>
+        <div class="upload-banner"><div class="upload-symbol" aria-hidden="true">▤<span>＋</span></div><div><span class="eyebrow">YOUR NOTES. YOUR SPACE.</span><h3>Bring your own chapter.</h3><p>Add a PDF, photo, Word document or text file. Review scans and practise from your notes.</p></div><button class="button button-ghost upload-open">Add your notes <span>＋</span></button></div>
         <div class="home-footer"><span><span class="status-dot"></span> Built for curious minds.</span><span>Student-built · Not an official IUB service</span></div>
       </section>
       <section id="view-chat" class="view hidden"><div class="page-title"><span class="eyebrow">ONE QUESTION AT A TIME</span><h1>Let's find some clarity.</h1><p>Search the supplied notes and campus references. Replies show matching source passages, not AI-generated explanations.</p></div><div class="chat-workspace"><div class="chat-toolbar"><label for="chat-source">Look in</label><select id="chat-source"></select><button id="chat-clear" class="text-button">Clear chat</button></div><div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div><div id="chat-suggestions" class="suggestions"></div><form id="chat-form" class="composer"><label for="chat-input" class="sr-only">Your question</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask about vector spaces, testing, or campus…" required><button class="send-button" aria-label="Send question">↑</button></form><p class="composer-note">Source-based search · Your questions stay on this device</p></div></section>
@@ -38,8 +38,47 @@
     </main>
   </div>
 </div>
-<dialog id="upload-dialog" class="modal"><div class="modal-heading"><span class="eyebrow">A NEW PLACE TO BEGIN</span><button class="icon-button" data-close="upload-dialog" aria-label="Close upload">×</button></div><h2>Bring your own notes.</h2><p>Start studying straight away. Files are read on your device and are never uploaded to a server.</p><div id="drop-zone" class="drop-zone"><span class="drop-icon" aria-hidden="true">↥</span><strong>Choose a file or drop it here</strong><span>PDF, DOCX, TXT or MD · up to 10 MB · one at a time</span><label class="button button-ghost" for="note-file">Browse files</label><input id="note-file" type="file" accept=".pdf,.docx,.txt,.md,.markdown" class="sr-only"></div><p class="micro">PDFs need selectable text (up to 100 pages). Scanned pages, photos and handwriting need text extraction elsewhere first. Word equations and formatting may not carry over.</p><div class="or-divider">OR PASTE YOUR NOTES</div><label for="paste-title">Note title</label><input id="paste-title" maxlength="90" placeholder="e.g. Biology — Cell structure"><label for="paste-text">Your text</label><textarea id="paste-text" rows="4" maxlength="250000" placeholder="Paste your lecture notes here…"></textarea><label class="check-label"><input id="remember-notes" type="checkbox" checked> Save extracted text in this browser for next time</label><div id="upload-status" class="upload-status" role="status" aria-live="polite"></div><button id="paste-add" class="button full-width">Add pasted notes <span>→</span></button><p class="micro">Notes stay in this browser only. They don't sync to other devices. Remove them from your library at any time. Only add material you have permission to use.</p></dialog>
-<dialog id="about-dialog" class="modal"><div class="modal-heading"><span class="eyebrow">MADE FOR YOUR NEXT CHAPTER</span><button class="icon-button" data-close="about-dialog" aria-label="Close about">×</button></div><h2>A little about UniBuddy.</h2><p>A Fall 2026 student project for The Islamia University of Bahawalpur. Independent, free and not an official university service.</p><h3>How it works</h3><p>This edition runs entirely in your browser. It searches source passages and makes text-based revision exercises. It is not an AI tutor and does not reason through new mathematical problems.</p><h3>Your notes stay yours</h3><p>No sign-in, analytics or remote file processing. Uploaded files are read locally. Only extracted text is saved in this browser when you choose to remember it. Clear saved notes in the library or clear this site's browser data. Chat and quiz sessions are not saved.</p><h3>Know the limits</h3><p>Campus references were checked on 23 December 2026 and are not live updates. Confirm current fees, deadlines, timetables and eligibility with IUB. Source search can miss relevant text. Upload quizzes remove words from your text; they are revision exercises, not verified exam questions.</p><a href="https://github.com/chbilalahmd7865/unibuddy-fall-2026-semester-project" target="_blank" rel="noopener noreferrer" class="button button-ghost">View project on GitHub ↗</a></dialog>
+<dialog id="upload-dialog" class="modal" aria-labelledby="upload-heading">
+  <div class="modal-heading"><h2 id="upload-heading">Add your notes</h2><button class="icon-button" data-close="upload-dialog" aria-label="Close upload">×</button></div>
+  <p>UniBuddy reads your files on this device.</p>
+  <div id="upload-status" class="upload-status" role="status" aria-live="polite"></div>
+  <div id="upload-fields">
+    <label for="ocr-mode">Scan type</label>
+    <select id="ocr-mode"><option value="printed">Printed text or regular document</option><option value="handwriting">Handwritten English</option></select>
+    <label class="check-label scan-option"><input id="force-scan" type="checkbox"> Scan every PDF page, including pages with selectable text</label>
+    <div id="drop-zone" class="drop-zone">
+      <span class="drop-icon" aria-hidden="true">↥</span><strong>Choose a file or drop it here</strong>
+      <span>PDF, DOCX, TXT, Markdown, JPG, PNG or WebP · up to 10 MB</span>
+      <label class="button button-ghost" for="note-file">Browse files</label>
+      <input id="note-file" type="file" accept=".pdf,.docx,.txt,.md,.markdown,.jpg,.jpeg,.png,.webp" class="sr-only">
+    </div>
+    <p class="micro scan-help">PDF limit: 100 pages. Clear, upright scans work best. Handwriting and equations can need corrections.</p>
+    <button type="button" id="cancel-import" class="button button-ghost hidden">Stop reading</button>
+    <div class="or-divider">OR PASTE YOUR NOTES</div>
+    <label for="paste-title">Note title</label><input id="paste-title" maxlength="90" placeholder="e.g. Biology — Cell structure">
+    <label for="paste-text">Your text</label><textarea id="paste-text" rows="4" maxlength="250000" placeholder="Paste your lecture notes here…"></textarea>
+    <button type="button" id="paste-add" class="button full-width">Add pasted notes →</button>
+  </div>
+  <section id="scan-review" class="hidden" aria-labelledby="scan-review-title">
+    <h3 id="scan-review-title" tabindex="-1"></h3>
+    <p>Check the recognized words and symbols against the original. You can correct them before adding the notes.</p>
+    <div class="scan-review-nav">
+      <button id="scan-prev" type="button" class="button button-ghost">← Previous</button>
+      <span id="scan-page" role="status"></span>
+      <button id="scan-next" type="button" class="button button-ghost">Next →</button>
+    </div>
+    <div id="scan-original"></div>
+    <label for="scan-text">Recognized text</label>
+    <textarea id="scan-text" rows="8" maxlength="250000" placeholder="Type the text from this page if the scan is hard to read."></textarea>
+    <div class="scan-review-actions">
+      <button id="scan-save" type="button" class="button">Add reviewed notes →</button>
+      <button id="scan-discard" type="button" class="button button-ghost">Choose another file</button>
+    </div>
+  </section>
+  <label class="check-label"><input id="remember-notes" type="checkbox" checked> Save notes in this browser for next time</label>
+  <p class="micro">Saved scans include the original file. Notes stay on this device and can be removed from your library.</p>
+</dialog>
+<dialog id="about-dialog" class="modal"><div class="modal-heading"><span class="eyebrow">MADE FOR YOUR NEXT CHAPTER</span><button class="icon-button" data-close="about-dialog" aria-label="Close about">×</button></div><h2>A little about UniBuddy.</h2><p>A Fall 2026 student project for The Islamia University of Bahawalpur. Independent, free and not an official university service.</p><h3>How it works</h3><p>This edition runs entirely in your browser. It searches source passages and makes text-based revision exercises. It is not an AI tutor and does not reason through new mathematical problems.</p><h3>Your notes stay yours</h3><p>No sign-in or analytics. Uploaded files are read locally. Saving a scan keeps its original file and the reviewed text in this browser. Clear saved notes in the library or clear this site's browser data. Chat and quiz sessions are not saved.</p><h3>Know the limits</h3><p>Campus references were checked on 23 December 2026 and are not live updates. Confirm current fees, deadlines, timetables and eligibility with IUB. Source search can miss relevant text. Upload quizzes remove words from your text; they are revision exercises, not verified exam questions.</p><a href="https://github.com/chbilalahmd7865/unibuddy-fall-2026-semester-project" target="_blank" rel="noopener noreferrer" class="button button-ghost">View project on GitHub ↗</a></dialog>
 <div id="toast" class="toast hidden" role="status"></div>
 <noscript><p class="noscript">Enable JavaScript to use UniBuddy. Notes are processed in your browser.</p></noscript>
 </body></html>

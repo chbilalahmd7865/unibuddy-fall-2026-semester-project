@@ -1,4 +1,5 @@
-import {LIMITS, search, cleanText, splitText, validStoredNote, excerptQuestions, grade} from './core.mjs?v=2.0.1';
+import {LIMITS, search, cleanText, splitText, validStoredNote, isLocalScan, excerptQuestions, grade} from './core.mjs?v=2.1.0';
+import {IMAGE_TYPES, readPdf, readImage} from './scan-notes.mjs?v=2.1.0';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const data = window.UNIBUDDY_DATA;
@@ -25,14 +26,15 @@ function view(name,focus=false){
   window.scrollTo({top:0,behavior:'instant'});if(focus)$('#main').focus({preventScroll:true});
 }
 function updateSelects(){
-  const study=sources().filter(x=>x.id!=='campus');
-  for(const [selector,items,all] of [['#chat-source',sources(),true],['#quiz-source',study,false],['#plan-source',study,false]]){
+  const readable=sources().filter(item=>item.entries.length);
+  const study=readable.filter(item=>item.id!=='campus');
+  for(const [selector,items,all] of [['#chat-source',readable,true],['#quiz-source',study,false],['#plan-source',study,false]]){
     const select=$(selector),old=select.value;select.replaceChildren();
     if(all){const o=el('option','','All available sources');o.value='all';select.append(o);}
     for(const item of items){const o=el('option','',item.name);o.value=item.id;select.append(o);}
     if([...select.options].some(o=>o.value===old))select.value=old;
   }
-  $('#library-count').textContent=String(study.length);quizHint();
+  $('#library-count').textContent=String(sources().length-1);quizHint();
 }
 function emptyChat(){
   $('#chat-log').replaceChildren();message('buddy','A little clarity starts with one question. Ask about vector spaces, software testing or IUB—or add your own notes and search them here. I show source passages so you can check every answer.');suggestions();
@@ -70,8 +72,14 @@ function renderLibrary(){
   for(const item of sources().filter(x=>x.id!=='campus')){
     const card=el('article','library-card');card.append(el('span','card-kicker',item.custom?'YOUR PERSONAL NOTES':'COURSE COLLECTION'),el('h3','',item.name),el('p','',item.description||'Your uploaded text, ready for source search and revision.'));
     const n=excerptQuestions(item.entries).length;
-    card.append(el('div','note-meta',`${item.entries.length} ${item.custom?'passages':'topics'} · ${item.custom?`${n} revision prompts`:`${item.quizBank.length} checked questions`}${item.custom?item.saved?' · Saved in this browser':' · This session only':''}`));
-    const actions=el('div','card-actions');actions.append(button('Read notes →',()=>showDetail(item.id)),button('Study cards',()=>showDetail(item.id,'cards')),button('Quiz',()=>{$('#quiz-source').value=item.id;view('quiz',true);quizHint();}));
+    const passageLabel = item.entries.length ? `${item.entries.length} ${item.custom?'passages':'topics'} · ${item.custom?`${n} revision prompts`:`${item.quizBank.length} checked questions`}` : 'Original scan available';
+    card.append(el('div','note-meta',passageLabel+(item.custom?item.saved?' · Saved in this browser':' · This session only':'')));
+    const actions=el('div','card-actions');
+    if (isLocalScan(item.original)) actions.append(originalLink(item.original));
+    if(item.entries.length) {
+      actions.append(button('Read notes →',()=>showDetail(item.id)),button('Study cards',()=>showDetail(item.id,'cards')));
+      if(!item.custom || n) actions.append(button('Quiz',()=>{$('#quiz-source').value=item.id;view('quiz',true);quizHint();}));
+    }
     if(item.custom)actions.append(button('Remove',()=>confirmRemove(item,card),'text-button remove-note'));card.append(actions);grid.append(card);
   }
   const add=el('div','library-card empty-card');add.append(el('span','feature-icon','＋'),el('h3','','Make room for your notes.'),el('p','','Import a file or paste text. Only you can see your personal library on this device.'),button('Add your notes',openUpload));grid.append(add);
@@ -79,13 +87,14 @@ function renderLibrary(){
 function confirmRemove(item,card){
   const confirm=el('div','quiz-feedback');confirm.append(el('p','',`Remove “${item.name}” and its saved text from this browser?`),button('Remove notes',async()=>{
     try{if(state.db)await dbRequest('readwrite',s=>s.delete(item.id));}catch{toast('Could not remove saved notes. Please try again.');return;}
+    releaseOriginal(item.original);
     state.notes=state.notes.filter(n=>n.id!==item.id);if(state.detail===item.id){$('#note-detail').classList.add('hidden');state.detail=null;}
     if(state.quiz?.source===item.id){state.quiz=null;quizEmpty();}updateSelects();renderLibrary();toast('Notes removed from this browser.');
   }),button('Keep notes',()=>confirm.remove()));card.append(confirm);
 }
 function showDetail(id,mode='read',page=0){
-  const item=collection(id);if(!item)return;state.detail=id;const detail=$('#note-detail');detail.replaceChildren();detail.classList.remove('hidden');
-  const head=el('div','detail-heading'),titles=el('div');titles.append(el('h2','',item.name),el('p','',mode==='cards'?'Read the topic, recall what you know, then reveal the source text.':'Source passages · no AI-generated content'));head.append(titles,button(mode==='cards'?'Read passages':'Study cards',()=>showDetail(id,mode==='cards'?'read':'cards')));detail.append(head);
+  const item=collection(id);if(!item?.entries.length)return;state.detail=id;const detail=$('#note-detail');detail.replaceChildren();detail.classList.remove('hidden');
+  const head=el('div','detail-heading'),titles=el('div');titles.append(el('h2','',item.name),el('p','',mode==='cards'?'Read the topic, recall what you know, then reveal the source text.':item.original?'Text from your scan. Check equations against the original.':'Source passages'));head.append(titles,button(mode==='cards'?'Read passages':'Study cards',()=>showDetail(id,mode==='cards'?'read':'cards')));if(isLocalScan(item.original))head.append(originalLink(item.original));detail.append(head);
   if(mode==='cards'){
     let current=0;const body=el('div','panel flashcard'),controls=el('div','flash-controls');let revealed=false;
     function draw(){const e=item.entries[current];body.replaceChildren(el('span','eyebrow',`CARD ${current+1} / ${item.entries.length}`),el('h3','',e.topic));if(revealed)body.append(el('p','',e.content),citation(e));else body.append(el('p','muted','What can you recall about this topic?'));body.append(button(revealed?'Hide passage':'Reveal source text',()=>{revealed=!revealed;draw();}));controls.replaceChildren(button('← Previous',()=>{current=(current-1+item.entries.length)%item.entries.length;revealed=false;draw();}),el('span','micro',`${current+1} of ${item.entries.length}`),button('Next →',()=>{current=(current+1)%item.entries.length;revealed=false;draw();}));}draw();detail.append(body,controls);
@@ -142,34 +151,133 @@ async function openDB(){
 function dbRequest(mode,action){return new Promise((resolve,reject)=>{const tx=state.db.transaction('notes',mode);const req=action(tx.objectStore('notes'));let result;req.onsuccess=()=>{result=req.result;};tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}
 function openUpload(){if(!$('#upload-dialog').open)$('#upload-dialog').showModal();}
 function uploadStatus(text,error=false){$('#upload-status').textContent=text;$('#upload-status').classList.toggle('error',error);}
-function busy(value){state.busy=value;$('#paste-add').disabled=value;$('#note-file').disabled=value;$$('[data-close="upload-dialog"]').forEach(n=>n.disabled=value);}
-async function saveNote(name,entries){
-  if(!entries.length||entries.reduce((n,e)=>n+e.content.length,0)<30)throw new Error('I couldn’t read enough text. This may be a scanned PDF. Paste selectable text from your notes instead.');
+const originalUrls = new WeakMap();
+function originalLink(blob, page) {
+  if (!originalUrls.has(blob)) originalUrls.set(blob, URL.createObjectURL(blob));
+  const link = el('a', 'button button-ghost', 'Open original scan ↗');
+  link.href = originalUrls.get(blob) + (page ? `#page=${page}` : '');
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+function releaseOriginal(blob) {
+  const url = originalUrls.get(blob);
+  if (url) URL.revokeObjectURL(url);
+  originalUrls.delete(blob);
+}
+let currentImport;
+let review;
+function busy(value){
+  state.busy=value;
+  for(const selector of ['#paste-add','#note-file','#ocr-mode','#force-scan','#scan-save','#scan-discard']) $(selector).disabled=value;
+  $('[data-close="upload-dialog"]').disabled=value;
+  $('#cancel-import').classList.toggle('hidden',!value||!currentImport);
+  $('#drop-zone').setAttribute('aria-busy',String(value&&Boolean(currentImport)));
+}
+function resetReview(keepOriginal=false) {
+  if (review && !keepOriginal) releaseOriginal(review.original);
+  review = null;
+  $('#scan-review').classList.add('hidden');
+  $('#upload-fields').classList.remove('hidden');
+  $('#scan-original').replaceChildren();
+  $('#scan-text').value = '';
+  $('#note-file').value = '';
+}
+function updateReview() {
+  const item = review.pages[review.index];
+  $('#scan-review-title').textContent = review.name;
+  $('#scan-page').textContent = item.page ? `PDF page ${item.page} of ${review.pages.length}` : 'Image transcript';
+  $('#scan-text').value = item.text;
+  $('#scan-original').replaceChildren(originalLink(review.original, item.page));
+  $('#scan-prev').disabled = review.index === 0;
+  $('#scan-next').disabled = review.index === review.pages.length - 1;
+  updateReviewSaveLabel();
+}
+function updateReviewSaveLabel() {
+  const length = review.pages.reduce((count, item) => count + item.text.trim().length, 0);
+  $('#scan-save').textContent = length >= 30 ? 'Add reviewed notes →' : 'Keep original scan →';
+}
+function openReview(file, type, pages) {
+  // Explicit image/PDF MIME types keep the local viewer in the appropriate renderer.
+  review = { name:file.name, original:file.slice(0, file.size, type), pages, index:0 };
+  $('#upload-fields').classList.add('hidden');
+  $('#scan-review').classList.remove('hidden');
+  uploadStatus('');
+  updateReview();
+  $('#scan-review-title').focus();
+}
+async function saveNote(name,entries,original){
+  if(!original&&entries.reduce((n,e)=>n+e.content.length,0)<30)throw new Error('I couldn’t read enough text. Check the file or paste at least 30 characters of notes.');
   const chars=entries.reduce((n,e)=>n+e.content.length,0);if(chars>LIMITS.chars)throw new Error('These notes contain too much text. Split them into smaller chapters (up to 250,000 characters each).');
   if(state.notes.length>=LIMITS.notes)throw new Error('Your library has 20 uploads. Remove an old note before adding another.');
-  const note={id:`note-${crypto.randomUUID()}`,name:name.slice(0,90),entries,custom:true,created:Date.now(),saved:false,description:'Your own notes · search exact passages, review study cards and practise missing words.'};
+  const description = entries.length ? 'Your own notes · search passages, review study cards and practise missing words.' : 'Open the original to study the scan visually.';
+  const note={id:`note-${crypto.randomUUID()}`,name:name.slice(0,90),entries,custom:true,created:Date.now(),saved:false,description};
+  if (original) note.original = original;
   if($('#remember-notes').checked&&state.db){try{note.saved=true;await dbRequest('readwrite',s=>s.put(note));}catch{note.saved=false;}}
-  state.notes.push(note);updateSelects();$('#chat-source').value=note.id;$('#quiz-source').value=note.id;$('#plan-source').value=note.id;suggestions();
-  $('#upload-dialog').close();$('#paste-title').value='';$('#paste-text').value='';$('#note-file').value='';uploadStatus('');view('library',true);showDetail(note.id);toast(note.saved?'Your notes are ready. Saved in this browser.':'Your notes are ready for this session. They are not saved after reload.');
+  state.notes.push(note);updateSelects();
+  if (entries.length) { $('#chat-source').value=note.id;$('#quiz-source').value=note.id;$('#plan-source').value=note.id;suggestions(); }
+  resetReview(Boolean(original));
+  $('#upload-dialog').close();$('#paste-title').value='';$('#paste-text').value='';uploadStatus('');view('library',true);
+  if (entries.length) showDetail(note.id);
+  toast(note.saved?'Your notes are ready. Saved in this browser.':'Your notes are ready for this session.');
 }
 async function importFile(file){
-  if(!file||state.busy)return;busy(true);uploadStatus('Reading your file on this device…');
+  if(!file||state.busy)return;
+  const controller = new AbortController();
+  currentImport = controller;
+  busy(true);uploadStatus('Reading your file on this device…');
+  let reader;
+  const handwriting = $('#ocr-mode').value === 'handwriting';
+  const options = {
+    forceScan: handwriting || $('#force-scan').checked,
+    signal: controller.signal,
+    status: uploadStatus,
+    async getReader() {
+      if (!reader) {
+        uploadStatus('Loading the scan reader on this device…');
+        if (handwriting) {
+          const { createHandwritingReader } = await import('./paddle-reader.mjs?v=2.1.0');
+          const engine = await createHandwritingReader({ signal: controller.signal });
+          reader = { recognize: async canvas => (await engine.recognize(canvas)).text, close: () => engine.dispose() };
+        } else {
+          const { openScanReader } = await import('./ocr-reader.mjs?v=2.1.0');
+          reader = await openScanReader(controller.signal);
+        }
+      }
+      controller.signal.throwIfAborted();
+      return reader;
+    },
+  };
   try{
     if(file.size>LIMITS.bytes)throw new Error('This file is larger than 10 MB. Please split it into smaller files.');
     const extension=file.name.split('.').pop().toLowerCase();let entries=[];
     if(['txt','md','markdown'].includes(extension)){entries=splitText(await file.text(),file.name);}
     else if(extension==='pdf'){
-      uploadStatus('Opening PDF locally…');const pdfjs=await import('./pdf.mjs');pdfjs.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.mjs',import.meta.url).href;
-      const task=pdfjs.getDocument({data:await file.arrayBuffer(),isEvalSupported:false,disableFontFace:true,useSystemFonts:false});let doc;
-      try{doc=await task.promise;if(doc.numPages>LIMITS.pages)throw new Error('This PDF has more than 100 pages. Upload a smaller chapter.');let total=0;
-        for(let p=1;p<=doc.numPages;p++){uploadStatus(`Reading PDF page ${p} of ${doc.numPages}…`);const page=await doc.getPage(p),content=await page.getTextContent();const text=content.items.map(i=>i.str+(i.hasEOL?'\n':' ')).join('');total+=text.length;if(total>LIMITS.chars)throw new Error('This PDF has too much text. Upload a smaller chapter.');entries.push(...splitText(text,file.name,p));page.cleanup();}
-      }finally{await task.destroy();}
+      const { pages, recognized } = await readPdf(file, options);
+      controller.signal.throwIfAborted();
+      if (recognized) { openReview(file, 'application/pdf', pages); return; }
+      entries = pages.flatMap(item => splitText(item.text, file.name, item.page));
     } else if(extension==='docx'){
       uploadStatus('Reading Word document locally…');await loadWord();const result=await window.mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});entries=splitText(result.value,file.name);
-    }else throw new Error('Please choose a PDF, DOCX, TXT or Markdown file. Images and older .doc files are not supported.');
+    } else if (Object.hasOwn(IMAGE_TYPES, extension)) {
+      const pages = await readImage(file, options);
+      openReview(file, IMAGE_TYPES[extension], pages);
+      return;
+    }else throw new Error('Choose a PDF, DOCX, TXT, Markdown, JPG, PNG or WebP file.');
+    controller.signal.throwIfAborted();
     await saveNote(file.name,entries);
-  }catch(error){console.warn('Note import failed:',error?.name||'Error');uploadStatus(error?.name==='PasswordException'?'This PDF is password protected. Use an unlocked copy or paste its text.':error?.message?.includes('fetch')||error?.message?.includes('import')?'The document reader could not load. Refresh the page and try again, or paste the text below.':error.message||'Could not read this file. Try pasting its text.',true);$('#note-file').value='';}
-  finally{busy(false);}
+  }catch(error){
+    if(controller.signal.aborted) uploadStatus('Reading stopped. You can choose another file.');
+    else {
+      console.warn('Note import failed:',error?.name||'Error');
+      uploadStatus(error?.name==='PasswordException'?'This PDF is password protected. Use an unlocked copy or paste its text.':error?.message?.includes('fetch')||error?.message?.includes('import')?'The document reader could not load. Refresh the page and try again, or paste the text below.':error.message||'Could not read this file. Try pasting its text.',true);
+    }
+    $('#note-file').value='';
+  } finally {
+    try { await reader?.close(); } catch { /* Recognition is complete, even if worker cleanup failed. */ }
+    currentImport = null;
+    busy(false);
+  }
 }
 let wordPromise;
 function loadWord(){if(window.mammoth)return Promise.resolve();if(!wordPromise)wordPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('./mammoth.browser.min.js',import.meta.url).href;script.onload=resolve;script.onerror=()=>{script.remove();wordPromise=null;reject(new Error('Could not load the Word reader. Paste your notes instead.'));};document.head.append(script);});return wordPromise;}
@@ -181,6 +289,30 @@ window.addEventListener('hashchange',()=>view(location.hash.slice(1)));
 $$('.upload-open').forEach(b=>b.addEventListener('click',openUpload));
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.close).close()));
 $('#upload-dialog').addEventListener('cancel',e=>{if(state.busy)e.preventDefault();});
+$('#upload-dialog').addEventListener('close',()=>{resetReview();uploadStatus('');});
+$('#cancel-import').addEventListener('click',()=>{
+  currentImport?.abort();
+  uploadStatus('Stopping after the current step…');
+});
+$('#ocr-mode').addEventListener('change',()=>{
+  $('.scan-help').textContent = $('#ocr-mode').value === 'handwriting'
+    ? 'Handwriting mode reads every PDF page. The first use downloads the reader. Check equations and symbols against the original.'
+    : 'PDF limit: 100 pages. Clear, upright scans work best. Handwriting and equations can need corrections.';
+});
+$('#scan-text').addEventListener('input',()=>{review.pages[review.index].text=$('#scan-text').value;updateReviewSaveLabel();});
+$('#scan-prev').addEventListener('click',()=>{review.index--;updateReview();});
+$('#scan-next').addEventListener('click',()=>{review.index++;updateReview();});
+$('#scan-discard').addEventListener('click',()=>{resetReview();uploadStatus('');$('#note-file').focus();});
+$('#scan-save').addEventListener('click',async()=>{
+  if(!review||state.busy)return;
+  busy(true);
+  try {
+    const entries = review.pages.flatMap(item=>splitText(item.text,review.name,item.page));
+    const size = entries.reduce((count,item)=>count+item.content.length,0);
+    await saveNote(review.name,size>=30?entries:[],review.original);
+  } catch (error) { uploadStatus(error.message,true); }
+  finally { busy(false); }
+});
 $('#about-open').addEventListener('click',()=>$('#about-dialog').showModal());
 const mobileAbout=button('About & privacy',()=>$('#about-dialog').showModal(),'text-button');
 $('.home-footer').append(mobileAbout);
