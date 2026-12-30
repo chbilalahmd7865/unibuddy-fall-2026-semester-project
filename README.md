@@ -47,8 +47,6 @@ Campus information is a snapshot checked on **23 December 2026**. Confirm curren
 | `CLASS-PRESENTATION.md` | Presentation script and architecture explanation |
 | `VALIDATION.md` | Checks and known limits |
 
-The earlier `UniBuddy-IUB.n8n.json`, reference JSON files and n8n guides remain in the repository as the **legacy implementation**. The GitHub Pages site does not load or depend on them.
-
 ## Run and publish
 
 GitHub Pages publishing source: **main branch → /(root)**. The repository's root `index.html` is the entry point. All runtime paths are relative, so the app works under the project URL. There is no build step on GitHub.

@@ -25,7 +25,7 @@ Open the repository and explain these files:
 - **app.mjs:** view changes, quiz state, file readers and IndexedDB storage.
 - **pdf.mjs / mammoth.browser.min.js:** open-source readers used to extract text locally.
 
-Architecture: **GitHub Pages serves files → student's browser runs UniBuddy → local library stays on that browser**. No n8n execution is involved. The old n8n workflow remains in the repository for comparison.
+Architecture: **GitHub Pages serves the files → the student's browser runs UniBuddy and stores their local library**.
 
 ## Be clear about limits
 

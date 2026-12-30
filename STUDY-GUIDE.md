@@ -1,22 +1,20 @@
 # Ask My Notes — two subjects
 
-Open the existing UniBuddy workflow in n8n and use **Open chat**. Type any of these:
+Open **Ask UniBuddy** and choose the subject you want to search. Try these questions. [Open UniBuddy](https://chbilalahmd7865.github.io/unibuddy-fall-2026-semester-project/)
 
-- `Math notes: Explain a vector space in simple words.`
+- `What is a vector space?`
 - `Why are polynomials of exactly degree 2 not a vector space?`
-- `Math quiz`
-- `Software notes: What is the difference between interface, architectural and detailed design?`
-- `Software quiz`
-- `Menu`
+- `What is regression testing?`
+- `What is the difference between interface, architectural and detailed design?`
 
-The first quiz has three questions, one at a time. Answers may be a letter or the option text. A new subject resets the quiz. Ask for another set to practise the second set of three. A generic notes/quiz request asks you to choose the subject.
+To take a quiz, open **Practice quiz**, select Math or Software Engineering, and choose a round of three or six questions. Click an answer to see the explanation and source.
 
 ## What is loaded
 
-- **Math:** 23 curated explanations and worked-example summaries based on the two supplied vector-space PDFs. Citations use PDF viewer page numbers. Not every exercise is transcribed; for an unrecorded numbered question the bot should ask you to type the full statement.
+- **Math:** 23 curated explanations and worked-example summaries based on the two supplied vector-space PDFs. Citations use PDF viewer page numbers. Use **Study library** to see which topics are covered.
 - **Software Engineering:** concise references based on the two supplied GeeksforGeeks articles, covering testing basics and the software design process. These are not the whole course.
-- **Practice bank:** six checked MCQs per subject; three in each quiz.
-- The knowledge is bundled inside the workflow, so Google Sheets, a vector database and separate file hosting are not required for this small project.
+- **Practice bank:** six checked multiple-choice questions per subject.
+- The site bundles these references and quiz questions in `data.js`.
 
 ## Sources
 
@@ -32,11 +30,7 @@ Software sources:
 
 Scanned/handwritten text was visually reviewed and converted into a curated reference set instead of loading unreliable extracted text. This does not imply a certified transcription. The Math reference explicitly corrects the handwritten calculation 0.2×0.3−1: it is −0.94. A scalar-closure codomain slip is also identified. The nonstandard operations in individual examples are preserved.
 
-## Updating or transferring
+## Study your own notes
 
-Import `UniBuddy-IUB.n8n.json` on the destination n8n installation and connect an AI model credential (or supported Gateway credits). The references and quizzes are already in the workflow's **IUB Knowledge** tool. The tool name is retained to preserve existing connections; it now routes to campus, Math or Software Engineering content.
-
-`Study-knowledge.json` is a readable reference copy. Editing this copy alone does not update the running workflow. Future documents require extraction, checking and updating the tool; there is no automatic student-upload feature in this version.
-
-For class, demonstrate a Math explanation, one subject quiz, and a software-design question. Open the published chat from README.md or use your editor chat for rehearsal. The portable export remains inactive until you configure and publish your own copy. AI answers and memory-based scoring are fallible; rehearse your chosen questions.
+Select **Add your notes** to choose a file or paste text. For a photo or scanned PDF with handwritten English, choose **Handwritten English** before opening the file. Check the transcript against the original scan, especially equations. Then select your new collection in **Ask UniBuddy**, **Study library**, or **Practice quiz**. Saved notes are available in the same browser.
 
